@@ -1,0 +1,27 @@
+# Maintainer: Chris Birdsall <https://github.com/chrisbirdsall/omarchy-canvas>
+pkgname=omarchy-canvas
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Native Tauri v2 desktop app for Omarchy Linux — fast, keyboard-first UI for the Canvas LMS API"
+arch=('x86_64' 'aarch64')
+url="https://github.com/chrisbirdsall/omarchy-canvas"
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'librsvg' 'openssl')
+makedepends=('rust' 'cargo' 'nodejs' 'npm' 'pkgconf')
+source=("git+${url}.git")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}"
+  npm ci
+  npm run build
+  cargo build --release --manifest-path src-tauri/Cargo.toml
+}
+
+package() {
+  cd "${srcdir}/${pkgname}"
+  install -Dm755 "src-tauri/target/release/omarchy-canvas" "${pkgdir}/usr/bin/omarchy-canvas"
+  install -Dm644 "packaging/omarchy-canvas.desktop" "${pkgdir}/usr/share/applications/omarchy-canvas.desktop"
+  install -Dm644 "src-tauri/icons/icon.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/omarchy-canvas.svg"
+  install -Dm644 "src-tauri/icons/128x128.png" "${pkgdir}/usr/share/icons/hicolor/128x128/apps/omarchy-canvas.png"
+}

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Omarchy Canvas
+GenericName=Canvas LMS Instructor Workstation
+Comment=Fast, keyboard-first, Omarchy-themed desktop client for the Canvas LMS API
+Exec=omarchy-canvas
+Icon=omarchy-canvas
+Terminal=false
+Type=Application
+Categories=Education;Office;Development;
+Keywords=canvas;lms;grading;speedgrader;teaching;omarchy;
+StartupNotify=true
+StartupWMClass=omarchy-canvas

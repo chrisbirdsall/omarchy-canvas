@@ -1,0 +1,70 @@
+:root {
+  /* Live Omarchy theme variables — overwritten automatically by colors.toml watcher */
+  --om-bg: #1a1b26;
+  --om-fg: #c0caf5;
+  --om-accent: #7aa2f7;
+  --om-sel-bg: #33467c;
+  --om-sel-fg: #c0caf5;
+  --om-c0: #15161e;
+  --om-red: #f7768e;
+  --om-green: #9ece6a;
+  --om-yellow: #e0af68;
+  --om-blue: #7aa2f7;
+  --om-cyan: #7dcfff;
+  --om-muted: #565f89;
+  --om-bright: #c0caf5;
+
+  /* Derived semantic surfaces (dark mode default) */
+  --bg-canvas: var(--om-bg);
+  --bg-rail: color-mix(in srgb, var(--om-c0) 85%, var(--om-bg));
+  --bg-surface: color-mix(in srgb, var(--om-bg) 92%, var(--om-fg) 8%);
+  --bg-elevated: color-mix(in srgb, var(--om-bg) 86%, var(--om-fg) 14%);
+  --bg-hover: color-mix(in srgb, var(--om-bg) 82%, var(--om-fg) 18%);
+  --bg-input: color-mix(in srgb, var(--om-c0) 70%, var(--om-bg));
+  --bg-accent-soft: color-mix(in srgb, var(--om-accent) 16%, transparent);
+  --bg-green-soft: color-mix(in srgb, var(--om-green) 15%, transparent);
+  --bg-yellow-soft: color-mix(in srgb, var(--om-yellow) 16%, transparent);
+  --bg-red-soft: color-mix(in srgb, var(--om-red) 16%, transparent);
+  --bg-cyan-soft: color-mix(in srgb, var(--om-cyan) 14%, transparent);
+
+  --border-subtle: color-mix(in srgb, var(--om-fg) 11%, transparent);
+  --border-strong: color-mix(in srgb, var(--om-fg) 20%, transparent);
+  --border-accent: color-mix(in srgb, var(--om-accent) 55%, transparent);
+
+  --text-primary: var(--om-fg);
+  --text-secondary: color-mix(in srgb, var(--om-fg) 72%, var(--om-bg));
+  --text-muted: color-mix(in srgb, var(--om-fg) 48%, var(--om-bg));
+  --text-on-accent: #0f1117;
+
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 11px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.52);
+
+  --rail-width: 244px;
+  --topbar-height: 48px;
+  --statusbar-height: 28px;
+}
+
+:root[data-theme-mode="light"] {
+  --bg-rail: color-mix(in srgb, var(--om-c0) 90%, var(--om-bg));
+  --bg-surface: color-mix(in srgb, var(--om-bg) 94%, var(--om-fg) 6%);
+  --bg-elevated: #ffffff;
+  --bg-hover: color-mix(in srgb, var(--om-bg) 88%, var(--om-fg) 12%);
+  --bg-input: #ffffff;
+  --border-subtle: color-mix(in srgb, var(--om-fg) 13%, transparent);
+  --border-strong: color-mix(in srgb, var(--om-fg) 24%, transparent);
+  --text-secondary: color-mix(in srgb, var(--om-fg) 70%, var(--om-bg));
+  --text-muted: color-mix(in srgb, var(--om-fg) 46%, var(--om-bg));
+  --text-on-accent: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(16, 15, 15, 0.06);
+  --shadow-md: 0 10px 24px rgba(16, 15, 15, 0.1);
+  --shadow-lg: 0 20px 48px rgba(16, 15, 15, 0.16);
+}
